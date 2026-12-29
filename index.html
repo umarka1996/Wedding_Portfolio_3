@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#00231c">
   <title>Nikah Invitation | Umar Kamaal &amp; Shana Fathima</title>
-  <meta name="description" content="You are cordially invited to the Nikah of Umar Kamaal and Shana Fathima on Sunday, 21 March 2027 at RK Convention Centre, Trivandrum.">
+  <meta name="description" content="You are cordially invited to our Nikah. View the schedule, save the date and get directions to the venue.">
   <link rel="icon" href="assets/emblem.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,92 +13,145 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<!-- On wide screens, --x and --y are each item's centre on the 1024 x 1536 artwork; --w and --h are button sizes. -->
 <div class="page" id="home">
 
   <header>
-    <a class="emblem" href="#home" aria-label="Umar and Shana, home" style="--x:155;--y:36;--w:76;--h:60"></a>
+    <a class="emblem" href="#home" aria-label="Umar and Shana, home"></a>
     <nav aria-label="Main">
-      <a class="t current" href="#home" style="--x:326;--y:32">Home</a>
-      <a class="t" href="#details" style="--x:412;--y:32">Details</a>
-      <a class="t" href="#schedule" style="--x:507;--y:32">Schedule</a>
-      <a class="t" href="#gallery" data-dialog="gallery" style="--x:602;--y:32">Gallery</a>
-      <a class="t" href="#venue" data-dialog="venue" style="--x:696;--y:32">Location</a>
+      <a class="t current" aria-current="location" href="#home">Home</a>
+      <a class="t" href="#families" data-dialog="families" aria-haspopup="dialog" aria-controls="families">Our Families</a>
+      <a class="t" href="#details">Details</a>
+      <a class="t" href="#schedule">Schedule</a>
+      <a class="t" href="#gallery" data-dialog="gallery">Gallery</a>
+      <a class="t" href="#venue" data-dialog="venue">Location</a>
     </nav>
-    <a class="box top-calendar" data-calendar href="#" target="_blank" rel="noopener" style="--x:858.5;--y:33.5;--w:149;--h:36;--pad:37"><svg><use href="#i-calendar"/></svg><span>Add to Calendar</span></a>
+    <a class="box top-calendar" data-calendar href="#" target="_blank" rel="noopener"><svg><use href="#i-calendar"/></svg><span>Add to Calendar</span></a>
   </header>
 
   <main>
     <section class="hero">
-      <p class="t bismillah" lang="ar" dir="rtl" style="--x:514;--y:163">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
-      <p class="t invited" style="--x:514;--y:247">You are cordially invited to the</p>
-      <p class="t nikah" style="--x:516;--y:276">Nikah</p>
-      <p class="t of" style="--x:514;--y:302">of</p>
+      <p class="t bismillah" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+      <p class="t invited">You are cordially invited to the</p>
+      <p class="t nikah">Nikah</p>
+      <p class="t of">of</p>
       <h1>
-        <span class="t name" style="--x:516;--y:350">Umar Kamaal</span>
-        <span class="t amp" style="--x:513;--y:405">&amp;</span>
-        <span class="t name" style="--x:514;--y:460">Shana Fathima</span>
+        <span class="t name">Umar Kamaal</span>
+        <span class="t amp">&amp;</span>
+        <span class="t name">Shana Fathima</span>
       </h1>
+      <button class="family-link" type="button" data-dialog="families" aria-haspopup="dialog" aria-controls="families">
+        <svg aria-hidden="true"><use href="#i-guests"/></svg>Our Families
+      </button>
     </section>
 
     <section class="countdown plaque">
-      <h2 class="t count-title" style="--x:516;--y:692">The Nikah begins in</h2>
-      <div class="units" role="timer">
-        <div><b class="t num" id="days" style="--x:339;--y:738">000</b><span class="t unit" style="--x:339;--y:762">Days</span></div>
-        <div><b class="t num" id="hours" style="--x:455;--y:738">00</b><span class="t unit" style="--x:455;--y:762">Hours</span></div>
-        <div><b class="t num" id="minutes" style="--x:570.5;--y:738">00</b><span class="t unit" style="--x:570.5;--y:762">Minutes</span></div>
-        <div><b class="t num" id="seconds" style="--x:686;--y:738">00</b><span class="t unit" style="--x:686;--y:762">Seconds</span></div>
+      <h2 class="t count-title" id="timer-title" aria-live="polite">The Nikah begins in</h2>
+      <div class="units" role="timer" aria-labelledby="timer-title">
+        <div><b class="t num" id="days">000</b><span class="t unit">Days</span></div>
+        <div><b class="t num" id="hours">00</b><span class="t unit">Hours</span></div>
+        <div><b class="t num" id="minutes">00</b><span class="t unit">Minutes</span></div>
+        <div><b class="t num" id="seconds">00</b><span class="t unit">Seconds</span></div>
       </div>
     </section>
 
+    <!-- Enter the local date as YYYY-MM-DD and all times as HH:MM (India). -->
     <section class="details">
       <div class="facts">
-        <div><svg><use href="#i-calendar"/></svg><span class="t small" id="details" style="--x:224;--y:873">Sunday</span><strong class="t big" style="--x:224;--y:894">21 March 2027</strong></div>
-        <div><svg><use href="#i-clock"/></svg><span class="t small" style="--x:507;--y:873">Nikah</span><strong class="t big" style="--x:513;--y:894">11:30 AM – 12:30 PM</strong></div>
-        <div><svg><use href="#i-pin"/></svg><strong class="t place" style="--x:803.5;--y:873">RK Convention Centre</strong><span class="t city" style="--x:803;--y:895">Trivandrum</span></div>
+        <div>
+          <svg><use href="#i-calendar"/></svg>
+          <span class="t small" id="details"></span>
+          <strong class="t big"><time id="date">2027-03-21</time></strong>
+        </div>
+        <div>
+          <svg><use href="#i-clock"/></svg>
+          <span class="t small">Nikah</span>
+          <strong class="t big" id="ceremony"><time id="start">11:30</time> – <time id="end">12:30</time></strong>
+        </div>
+        <div>
+          <svg><use href="#i-pin"/></svg>
+          <strong class="t place">RK Convention Centre</strong>
+          <span class="t city">Trivandrum</span>
+        </div>
       </div>
       <div class="actions">
-        <a class="box gold" data-calendar href="#" target="_blank" rel="noopener" style="--x:382;--y:948.5;--w:262;--h:46;--pad:60"><svg><use href="#i-calendar"/></svg><span>Add to Google Calendar</span></a>
-        <a class="box outline" data-map href="https://maps.app.goo.gl/DsubPMYyL3UiSdzK9" target="_blank" rel="noopener" style="--x:658.5;--y:948.5;--w:228;--h:46;--pad:79"><svg><use href="#i-pin"/></svg><span>Get Directions</span></a>
+        <a class="box gold" data-calendar href="#" target="_blank" rel="noopener"><svg><use href="#i-calendar"/></svg><span>Add to Google Calendar</span></a>
+        <a class="box outline" id="directions" href="https://maps.app.goo.gl/DsubPMYyL3UiSdzK9" target="_blank" rel="noopener"><svg><use href="#i-pin"/></svg><span>Get Directions</span></a>
       </div>
     </section>
 
     <section class="schedule plaque">
-      <h2 class="t schedule-title" id="schedule" style="--x:513;--y:1024">Event Schedule</h2>
+      <h2 class="t schedule-title" id="schedule">Event Schedule</h2>
       <ol>
-        <li><i><svg><use href="#i-guests"/></svg></i><b class="t event" style="--x:239;--y:1119">Guest Arrival</b><span class="t event" style="--x:238;--y:1142">10:30 AM</span></li>
-        <li><i><svg><use href="#i-mosque"/></svg></i><b class="t event" style="--x:511;--y:1119">Nikah Ceremony</b><span class="t event" style="--x:511;--y:1142">11:30 AM – 12:30 PM</span></li>
-        <li><i><svg><use href="#i-lunch"/></svg></i><b class="t event" style="--x:788;--y:1119">Lunch</b><span class="t event" style="--x:787;--y:1142">12:30 PM onwards</span></li>
+        <li><i><svg><use href="#i-guests"/></svg></i><b class="t event">Guest Arrival</b><time class="t event" id="arrival">10:30</time></li>
+        <li><i><svg><use href="#i-mosque"/></svg></i><b class="t event">Nikah Ceremony</b><span class="t event" id="ceremony-time"></span></li>
+        <li><i><svg><use href="#i-lunch"/></svg></i><b class="t event">Lunch</b><span class="t event"><time id="lunch"></time> onwards</span></li>
       </ol>
     </section>
 
     <blockquote>
-      <p class="t ayah" lang="ar" dir="rtl" style="--x:512;--y:1222">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
-      <p class="t meaning" style="--x:512;--y:1264">“And He placed between you affection and mercy.”</p>
-      <cite class="t source" style="--x:511;--y:1290">— Qur’an (30:21) —</cite>
+      <p class="t ayah" lang="ar" dir="rtl">وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+      <p class="t meaning">“And He placed between you affection and mercy.”</p>
+      <cite class="t source">— Qur’an (30:21) —</cite>
     </blockquote>
 
     <nav class="quick" aria-label="Quick links">
-      <a class="box card" href="#gallery" data-dialog="gallery" style="--x:195;--y:1377.5;--w:179;--h:94"><svg><use href="#i-photo"/></svg><span>Photo Gallery</span></a>
-      <a class="box card" href="#details" style="--x:404.5;--y:1377.5;--w:172;--h:94"><svg><use href="#i-calendar"/></svg><span>Event Details</span></a>
-      <a class="box card" href="#venue" data-dialog="venue" style="--x:614;--y:1377.5;--w:181;--h:94"><svg><use href="#i-pin"/></svg><span>Venue &amp; Directions</span></a>
-      <a class="box card" data-calendar href="#" target="_blank" rel="noopener" style="--x:828.5;--y:1377.5;--w:180;--h:94"><svg><use href="#i-plus"/></svg><span>Add to Calendar</span></a>
+      <a class="box card" href="#gallery" data-dialog="gallery"><svg><use href="#i-photo"/></svg><span>Photo Gallery</span></a>
+      <a class="box card" href="#details"><svg><use href="#i-calendar"/></svg><span>Event Details</span></a>
+      <a class="box card" href="#venue" data-dialog="venue"><svg><use href="#i-pin"/></svg><span>Venue &amp; Directions</span></a>
+      <a class="box card" data-calendar href="#" target="_blank" rel="noopener"><svg><use href="#i-plus"/></svg><span>Add to Calendar</span></a>
     </nav>
   </main>
   <footer aria-hidden="true"></footer>
 </div>
 
+<dialog id="families" aria-labelledby="families-title">
+  <h2 id="families-title">Our Families</h2>
+  <form method="dialog"><button aria-label="Close family details">×</button></form>
+  <fieldset class="family-switch" aria-label="Choose a family">
+    <label><input type="radio" name="family" aria-controls="groom" checked>Groom</label>
+    <label><input type="radio" name="family" aria-controls="bride" id="show-bride">Bride</label>
+  </fieldset>
+  <div class="family-panels" data-nosnippet tabindex="0" role="region" aria-label="Family details">
+    <section id="groom" aria-labelledby="groom-name">
+      <h3 id="groom-name"><span>Groom</span>Umar Kamaal</h3>
+      <dl>
+        <dt>Parents</dt>
+        <dd>Late Mr. Kamaludeen M.<br>Mrs. Abida Beevi R.</dd>
+        <dt>Grandparents</dt>
+        <dd>Late Mohammed Haneefa<br>&amp; Late Salma Beevi</dd>
+        <dd>Late Meera Sahib<br>&amp; Late Rahuma Beevi</dd>
+        <dt>Home address</dt>
+        <dd>K. A. Villa, Thonnakkal,<br>Thonnakkal P.O.,<br>Trivandrum – 695317</dd>
+      </dl>
+    </section>
+    <section id="bride" aria-labelledby="bride-name">
+      <h3 id="bride-name"><span>Bride</span>Shana Fathima M. N.</h3>
+      <dl>
+        <dt>Parents</dt>
+        <dd>Late Mr. Nazimudeen Y.<br>Mrs. Majitha H.</dd>
+        <dt>Grandparents</dt>
+        <dd>Late Yunus Kunju (Rayara)<br>&amp; Late Abida Beevi</dd>
+        <dd>Late Abdul Salam<br>&amp; Khadeeja Beevi</dd>
+        <dt>Home address</dt>
+        <dd>Zam Zam, Yamuna Nagar,<br>Mukkola-Kachani, Karakulam&nbsp;P.O.,<br>Thiruvananthapuram – 695564</dd>
+      </dl>
+    </section>
+  </div>
+</dialog>
+
 <dialog id="venue" aria-labelledby="venue-title">
   <h2 id="venue-title">Venue &amp; Directions</h2>
-  <p class="lead">R K Convention Centre</p>
-  <p>Sports School Road, near G V Raja Sports School, Mailom, Aruvikkara, Trivandrum, Kerala 695013</p>
-  <p><a class="button" data-map href="https://maps.app.goo.gl/DsubPMYyL3UiSdzK9" target="_blank" rel="noopener">Get Directions</a></p>
+  <p class="lead"></p>
+  <p id="address">Sports School Road, near G V Raja Sports School, Mailom, Aruvikkara, <span id="venue-city"></span>, Kerala 695013</p>
+  <p><a class="button" data-map target="_blank" rel="noopener">Get Directions</a></p>
   <form method="dialog"><button aria-label="Close">×</button></form>
 </dialog>
 
 <dialog id="gallery" aria-labelledby="gallery-title">
   <h2 id="gallery-title">Photo Gallery</h2>
-  <div id="photos"><p>Our photos will be shared here soon.</p></div>
+  <div id="photos">
+    <p id="photo-note">Please check back after the Nikah for our wedding photos.</p>
+  </div>
   <form method="dialog"><button aria-label="Close">×</button></form>
 </dialog>
 
