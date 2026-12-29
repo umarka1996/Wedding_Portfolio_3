@@ -18,7 +18,7 @@ Edit the event details in `index.html`. The values inside the `<time>` elements 
 
 ## Family details
 
-Edit the groom and bride sections in the `#families` dialog in `index.html`. On phones, the Our Families button sits below the couple’s names. On wide screens, it appears in the main navigation. The names and home addresses are part of the HTML and will be publicly readable if the site is published.
+Edit the groom and bride sections in the `#families` dialog in `index.html`. On phones, select **Meet Our Families** below the couple’s names, then choose **Groom** or **Bride**. On wide screens, **Our Families** in the main navigation shows both families side by side. The names and home addresses are part of the HTML and will be publicly readable if the site is published.
 
 ## Adding photos
 

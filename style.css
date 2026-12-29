@@ -17,7 +17,7 @@ svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-widt
 :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
 .invited, .of, .nikah, .count-title, .small, .big, .place, .city, .schedule-title, .event, .source { text-transform: uppercase; }
-.name, .nikah, .amp, .bismillah, .num { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.name, .nikah, .amp, .bismillah, .num, #families h2 { background: var(--gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .bismillah { font-family: Amiri, serif; word-spacing: -.14em; }
 .ayah { font-family: "Scheherazade New", Amiri, serif; }
 h1, h2, b { font-weight: 400; }
@@ -37,73 +37,199 @@ dialog img { width: 100%; margin-bottom: 12px; border-radius: 6px; }
 dialog button { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; font: 30px/1 Georgia, serif; color: var(--gold); background: none; border: 0; cursor: pointer; }
 .button { display: inline-block; margin-top: 6px; padding: 11px 26px; border-radius: 9px; color: var(--ink); background: linear-gradient(100deg, #c99a4c, #f3d592, #c99a4c); }
 
-/* Family details share the invitation's gold frame and typefaces. */
+/* Family invitation. The head uses the arch and ornament from the page artwork. */
 #families {
-  width: min(94vw, 880px);
-  max-height: 90dvh;
-  padding: 24px 18px 26px;
-  line-height: 1.35;
+  container-type: inline-size;
+  width: min(94vw, 960px, max(760px, 130dvh));
+  max-width: 96vw;
+  max-height: 94dvh;
+  padding: 0;
+  border: 1px solid #cc9c50;
+  border-radius: 10px;
+  outline: 0;
+  color: var(--ink);
+  background: var(--green);
   overflow: hidden;
+  box-shadow: 0 12px 60px #0009;
 }
+#families::backdrop { backdrop-filter: blur(3px); }
 #families[open] { display: flex; flex-direction: column; }
-#families h2 { margin: 0 32px 18px; font-size: clamp(25px, 4vw, 34px); }
+#families::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 22cqw, var(--green) 62cqw),
+              url(assets/hero-phone.webp) center top / 100% 79cqw no-repeat;
+}
+#families h2 {
+  flex: none;
+  margin: 0;
+  padding-top: 5.9cqw;
+  height: 14.8cqw;
+  font-size: 4.1cqw;
+  line-height: 1.15;
+  filter: drop-shadow(0 2px 4px #001610);
+}
+#families button {
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  font: 26px/1 Georgia, serif;
+  color: #f7d68b;
+}
+#families button::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  border: 1px solid #d6ae65;
+  background: var(--green);
+  z-index: -1;
+}
+#families button:hover { color: white; }
 .family-switch { display: none; }
+.family-paper {
+  min-height: 0;
+  display: flex;
+  margin: 0 5.2cqw 3cqw;
+  border: 20px solid transparent;
+  border-image: url(assets/plaque.svg) 20 fill / 24px;
+}
 .family-panels {
+  width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--gold) transparent;
+  scrollbar-width: thin;
+  scrollbar-color: #bc9149 transparent;
 }
-.family-panels:focus-visible { outline-offset: -2px; }
-.family-panels section { min-width: 0; padding: 4px 12px 8px; }
-.family-panels section + section { border-left: 1px solid #e6bd6c66; }
-.family-panels h3 { font-size: 28px; font-weight: 400; font-style: italic; }
+.family-panels:focus-visible { outline: 1px solid #a87c36; outline-offset: -2px; }
+.family-panels section {
+  min-width: 0;
+  padding: 6px 10px 10px;
+  font-size: clamp(17px, 2.05cqw, 20px);
+  line-height: 1.34;
+}
+.family-panels #groom { position: relative; }
+.family-panels #groom::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  inset-block: 8px;
+  width: 1px;
+  background: linear-gradient(transparent, #b38747 15% 85%, transparent);
+}
+.family-panels h3 {
+  font-size: 3.8cqw;
+  line-height: 1.16;
+  font-weight: 400;
+  color: var(--green);
+}
 .family-panels h3 span, .family-panels dt {
   display: block;
-  color: var(--gold);
-  font: 600 14px/1.5 "Crimson Text", Georgia, serif;
+  color: #755221;
+  font-size: .74em;
+  line-height: 1.35;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .12em;
-  margin-bottom: 4px;
+  letter-spacing: .15em;
+  margin-bottom: 5px;
 }
-.family-panels dt { margin-top: 19px; }
-.family-panels dd + dd { margin-top: 10px; }
+.family-panels h3 span { font-size: 1.55cqw; letter-spacing: .2em; }
+.family-panels dt { margin-top: 1.1em; }
+.family-panels dt::before, .family-panels dt::after {
+  content: "";
+  display: inline-block;
+  width: 2.6em;
+  height: 1px;
+  margin: 0 .8em;
+  vertical-align: .32em;
+  background: linear-gradient(to right, transparent, #ac7f3b);
+}
+.family-panels dt::after { transform: scaleX(-1); }
+.family-panels dd + dd { margin-top: .55em; }
 .family-panels dd { text-wrap: balance; overflow-wrap: anywhere; }
 
 @media (width < 780px) {
-  #families { width: min(94vw, 480px); font-size: clamp(16px, 4.4vw, 18px); }
-  #families h2 { margin-bottom: 12px; }
-  @supports selector(:has(:checked)) {
-    .family-switch { display: flex; }
-    .family-panels h3 span { display: none; }
-    #families:has(#show-bride:checked) #groom,
-    #families:not(:has(#show-bride:checked)) #bride { display: none; }
+  #families { width: min(94vw, 468px); }
+  #families::before {
+    background: linear-gradient(transparent 55cqw, var(--green) 117cqw),
+                url(assets/hero-phone.webp) center top / 100% auto no-repeat;
   }
-  .family-switch {
-    width: min(100%, 312px);
-    margin: 0 auto 14px;
-    border: 1px solid var(--gold);
-    border-radius: 9px;
-    overflow: hidden;
-    flex-shrink: 0;
+  #families h2 {
+    padding-top: 24cqw;
+    height: auto;
+    font-size: 7.75cqw;
   }
-  .family-switch label { flex: 1; position: relative; display: grid; place-items: center; min-height: 44px; }
-  .family-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-  .family-switch label:has(:checked) { color: var(--ink); background: var(--gold-text); }
-  .family-switch label:has(:focus-visible) { outline: 2px solid currentColor; outline-offset: -5px; }
+  .family-paper { margin: 2cqw 4cqw 4cqw; border-width: 16px; border-image-width: 18px; }
   .family-panels { grid-template-columns: 1fr; }
-  .family-panels section { padding: 2px 0 6px; }
-  .family-panels section + section { border: 0; }
-  .family-panels h3 { font-size: clamp(22px, 6.3vw, 27px); }
-  .family-panels dt { margin-top: 14px; }
-}
-@media (width < 780px) and (height < 620px) {
-  #families { padding-block: 16px; line-height: 1.28; }
-  #families h2, .family-switch { margin-bottom: 8px; }
-  .family-panels dt { margin-top: 9px; }
+  .family-panels section { padding: 6px 1px; font-size: clamp(16px, 4.9cqw, 19px); }
+  .family-panels #groom::after { display: none; }
+  .family-panels h3 { font-size: 7.8cqw; }
+  .family-panels h3 span { font-size: 13px; }
+  .family-panels dt { font-size: .78em; }
+  .family-panels dt::before, .family-panels dt::after { width: 6cqw; margin-inline: 2cqw; }
+  @supports selector(:has(:checked)) {
+    .family-switch {
+      border: 0;
+      display: flex;
+      justify-content: center;
+      gap: 8cqw;
+      flex: none;
+    }
+    .family-switch label {
+      color: var(--cream);
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding-inline: 2cqw;
+      font-size: clamp(16px, 4.9cqw, 20px);
+    }
+    .family-switch input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+    .family-switch label:has(:checked) { color: var(--gold); }
+    .family-switch label:has(:checked)::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 4px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .family-switch label:has(:focus-visible) { outline: 2px solid var(--cream); }
+    .family-panels h3 span { display: none; }
+    .family-panels section { grid-area: 1 / 1; }
+    #families:has(#show-bride:checked) #groom,
+    #families:not(:has(#show-bride:checked)) #bride { visibility: hidden; }
+  }
 }
 
+@media (width < 780px) and (height < 650px) {
+  #families { width: min(94vw, 360px); }
+  .family-panels section { padding-block: 1px; font-size: 16px; line-height: 1.28; }
+  .family-panels dt { margin: 10px 0 2px; }
+  .family-panels dd + dd { margin-top: 6px; }
+  .family-paper { margin-top: 0; }
+}
+@media (width >= 780px) and (height < 620px) {
+  .family-panels section { padding-block: 2px; font-size: 16px; }
+  .family-panels dt { margin: 10px 0 3px; }
+  .family-paper { margin-bottom: 2cqw; border-block-width: 16px; }
+}
+@media (height < 480px) {
+  #families::before {
+    background: linear-gradient(#00231c22, var(--green) 140px),
+                url(assets/hero-phone.webp) center -12cqw / 100% auto no-repeat;
+  }
+  #families h2 { font-size: 24px; padding: 14px 0 6px; height: auto; }
+  .family-paper { border-block-width: 12px; margin-bottom: 10px; }
+  .family-panels section { font-size: 16px; }
+  @media (width < 780px) {
+    #families::before { background-position: center, center -23cqw; }
+  }
+}
 .family-link { display: none; }
 
 /* Phones and small tablets: the same design, stacked */
@@ -118,18 +244,28 @@ dialog button { position: absolute; top: 12px; right: 12px; width: 44px; height:
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     min-height: 44px;
-    margin-top: 3.5cqw;
-    padding: 6px 17px;
-    border: 1px solid var(--gold);
-    border-radius: 10px;
-    background: var(--green);
-    color: inherit;
-    font: 17px "Crimson Text", Georgia, serif;
+    margin-top: 2.7cqw;
+    background: none;
+    border: 0;
+    color: #f6d493;
+    font: inherit;
+    font-size: clamp(16px, 4.6cqw, 21px);
+    text-decoration: underline #e6bd6c88 1px;
+    text-underline-offset: .3em;
     cursor: pointer;
+    text-shadow: 0 1px 4px var(--green);
   }
-  .family-link svg { color: var(--gold); }
+  .family-link::before, .family-link::after {
+    content: "";
+    width: 13cqw;
+    height: 8px;
+    background: linear-gradient(to right, transparent, var(--gold));
+    clip-path: polygon(0 44%, 85% 44%, 92% 0, 100% 50%, 92% 100%, 85% 56%, 0 56%);
+  }
+  .family-link::after { transform: scaleX(-1); }
+  .family-link:hover { color: var(--cream); }
   .current { color: var(--gold); border-bottom: 1px solid var(--gold); }
   .box { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; border: 1px solid var(--gold); border-radius: 10px; font-size: 18px; }
   .box svg { color: var(--gold); }
